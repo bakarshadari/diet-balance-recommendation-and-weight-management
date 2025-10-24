@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Expert Diet{% endblock %}
+
+{% block content %}
+<main class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm p-4">
+                <h2 class="text-center mb-4">Sign Up</h2>
+                {# Qaybta loo soo bandhigo fariimaha (flash messages) #}
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form method="POST" action="{{ url_for('signup_page') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                        {# Waxaad ku dari kartaa JavaScript si aad u hubiso in labada password ay isku mid yihiin dhanka client-ka #}
+                    </div>
+
+                    {# Coach Selection Dropdown - NEW ADDITION #}
+                    <div class="mb-3">
+                        <label for="coach_selection" class="form-label">Choose a Coach (Optional)</label>
+                        <select class="form-select" id="coach_selection" name="coach_id">
+                            <option value="">No Coach (Choose Later)</option> {# Option for no coach selected #}
+                            {% for coach in coaches %}
+                                <option value="{{ coach.id }}">{{ coach.name }} ({{ coach.specialty | default('No Specialty') }})</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">You can select a coach to get personalized recommendations after prediction.</small>
+                    </div>
+                    {# END NEW ADDITION #}
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </div>
+                    <p class="text-center mt-3 mb-0">Already have an account? <a href="{{ url_for('login_page') }}">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

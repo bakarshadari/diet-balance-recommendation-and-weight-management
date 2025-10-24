@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}Expert Diet Prescription System - Home{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section Styles */
+    .hero-section {
+        min-height: 80vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('{{ url_for('static', filename='images/NutritionSlider.png') }}') no-repeat center center;
+        background-size: cover;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60%;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+    }
+
+    .hero-section h1 {
+        font-size: 3.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2.5rem;
+        }
+        .hero-section {
+            min-height: 60vh;
+        }
+    }
+
+    /* Why Choose DietExpert Pro? Section Styles */
+    #features .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 0;
+        border-radius: 0.75rem; /* Consistent border radius */
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08); /* Subtle shadow */
+    }
+
+    #features .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15) !important; /* Stronger shadow on hover */
+    }
+
+    #features .card .card-title {
+        color: #0d6efd; /* Primary blue */
+        font-weight: 700;
+    }
+
+    #features .card i {
+        color: #0d6efd; /* Primary blue for icons */
+    }
+
+    /* How It Works Section Styles */
+    .step-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        line-height: 60px;
+        background-color: #0d6efd; /* Primary blue background */
+        color: white;
+        border-radius: 50%;
+        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.1);
+    }
+
+    /* Coaches Section Styles */
+    #coaches .coach-card {
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 0;
+        border-radius: 0.75rem;
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08);
+        padding: 1.5rem; /* Padding inside card */
+    }
+    #coaches .coach-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15) !important;
+    }
+    #coaches .coach-avatar-small {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 1rem auto;
+        border: 4px solid #0d6efd; /* Primary blue border */
+        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.1);
+    }
+    #coaches .coach-name {
+        font-weight: 700;
+        color: #212529; /* Dark text */
+        margin-bottom: 0.25rem;
+    }
+    #coaches .coach-specialty {
+        color: #6c757d; /* Grey text */
+        font-size: 0.95rem;
+    }
+
+    /* About Us Section Styles */
+    #about img {
+        max-width: 100%;
+        height: auto;
+    }
+    #about p.lead {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+
+    /* Contact Us Section Styles */
+    #contact .fs-4 {
+        transition: color 0.3s ease;
+    }
+    #contact .fs-4:hover {
+        color: #0056b3 !important; /* Darker blue on hover */
+    }
+
+    /* General Section Titles */
+    h2.fw-bold {
+        color: #212529;
+        font-size: 2.5rem;
+    }
+    h2.fw-bold::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background-color: #0d6efd;
+        margin: 1rem auto 0;
+        border-radius: 2px;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<header class="hero-section text-white">
+    <div class="container hero-content text-center">
+        <h1 class="display-4 fw-bold mb-3">Personalized Diet Plans by Experts</h1>
+        <p class="lead mb-4">Get customized diet prescriptions managed by certified nutritionists and dietitians, accessible anytime, anywhere.</p>
+
+        <form action="{{ url_for('submit_diet_request') }}" method="POST">
+            {# You can add input fields here if needed #}
+            <button type="submit" class="btn btn-success btn-lg me-2 mb-2 mb-md-0">Get Started Today</button>
+        </form>
+        <a href="#features" class="btn btn-outline-light btn-lg mb-2 mb-md-0 mt-3">Learn More</a>
+    </div>
+</header>
+
+<section id="features" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Why Choose DietExpert Pro?</h2>
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-user-md fa-3x mb-3"></i>
+                        <h5 class="card-title fw-bold">Expert Guidance</h5>
+                        <p class="card-text">Connect with certified dietitians for personalized advice and plans tailored to your health goals.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-clipboard-list fa-3x mb-3"></i>
+                        <h5 class="card-title fw-bold">Customized Plans</h5>
+                        <p class="card-text">Receive detailed diet prescriptions based on your medical history, lifestyle, and preferences.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line fa-3x mb-3"></i>
+                        <h5 class="card-title fw-bold">Progress Tracking</h5>
+                        <p class="card-text">Monitor your progress, log meals, and communicate easily with your dietitian through the platform.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">How It Works</h2>
+        <div class="row text-center g-4 align-items-start">
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="step-icon mx-auto mb-3 d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow">1</div>
+                    <h5 class="fw-bold mt-3">Sign Up</h5>
+                    <p>Create your secure account in minutes.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="step-icon mx-auto mb-3 d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow">2</div>
+                    <h5 class="fw-bold mt-3">Consultation</h5>
+                    <p>Fill out your profile and connect with a dietitian.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="step-icon mx-auto mb-3 d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow">3</div>
+                    <h5 class="fw-bold mt-3">Receive Plan</h5>
+                    <p>Get your personalized diet prescription online.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="step-icon mx-auto mb-3 d-flex align-items-center justify-content-center bg-primary text-white rounded-circle shadow">4</div>
+                    <h5 class="fw-bold mt-3">Track & Adjust</h5>
+                    <p>Follow your plan, track progress, and get support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# NEW SECTION: Our Expert Coaches #}
+<section id="coaches" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Meet Our Expert Coaches</h2>
+        <div class="row text-center g-4 justify-content-center">
+            {% if all_coaches %}
+                {% for coach in all_coaches %}
+                <div class="col-md-3 col-sm-6">
+                    <div class="coach-card bg-white h-100">
+                        {# Assuming you have images like coach-1.jpeg, coach-2.jpeg in static/images/ #}
+                        {# You can map coach.id to image name or add an avatar_url field in Coach model #}
+                        <img src="{{ url_for('static', filename='images/coach-' ~ (coach.id % 4 + 1) ~ '.jpeg') }}" 
+                             alt="{{ coach.name }}" 
+                             class="coach-avatar-small img-fluid">
+                        <h5 class="coach-name mt-3">{{ coach.name }}</h5>
+                        <p class="coach-specialty">{{ coach.specialty | default('Diet & Wellness Expert') }}</p>
+                        {# Updated "View Profile" button link #}
+                        <a href="{{ url_for('coach_profile', coach_id=coach.id) }}" class="btn btn-sm btn-outline-primary mt-2">View Profile</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-info text-center" role="alert">
+                        No coaches available at the moment. Please check back later!
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">About Us</h2>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="lead text-center text-md-start mx-auto" style="max-width: 800px;">We are a team of passionate nutritionists, dietitians, and technologists dedicated to making expert dietary advice accessible and manageable for everyone. Our mission is to empower individuals to achieve their health goals through personalized, science-backed nutrition plans.</p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="{{ url_for('static', filename='images/Balanced Diet .jpg') }}" alt="Importance of Balanced Diet" class="img-fluid rounded shadow-sm" style="max-width: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">Contact Us</h2>
+        <p class="text-center mb-5">Have questions? Get in touch!</p>
+        <div class="text-center">
+            <p><i class="fas fa-envelope me-2"></i> info@dietexpertpro.com</p>
+            <p><i class="fas fa-phone me-2"></i> +123-456-7890</p>
+            <div class="mt-3">
+                <a href="#" class="text-primary me-3 fs-4"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-primary me-3 fs-4"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-primary fs-4"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

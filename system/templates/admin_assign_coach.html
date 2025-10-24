@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<main class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm p-4">
+                <h2 class="text-center mb-4">Assign Coach to User: {{ user.username }} (#{{ user.id }})</h2>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form method="POST" action="{{ url_for('admin_assign_coach', user_id=user.id) }}">
+                    <div class="mb-3">
+                        <label for="coach_id" class="form-label">Select Coach</label>
+                        <select class="form-select" id="coach_id" name="coach_id">
+                            <option value="">-- No Coach (Unassign) --</option>
+                            {% for coach in coaches %}
+                                <option value="{{ coach.id }}" {% if user.coach_id == coach.id %}selected{% endif %}>
+                                    {{ coach.name }} ({{ coach.specialty | default('N/A') }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Current Coach: 
+                            {% if user.assigned_coach %}
+                                {{ user.assigned_coach.name }}
+                            {% else %}
+                                None
+                            {% endif %}
+                        </small>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Save Assignment</button>
+                    </div>
+                    <p class="text-center mt-3 mb-0"><a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

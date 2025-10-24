@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Expert Diet Prescription System - Prediction Form{% endblock %}
+
+{% block content %}
+    <main class="flex-shrink-0">
+        <section id="prediction-form" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4 fw-bold">Enter Your Details</h2>
+                <p class="text-center text-muted mb-5">Please provide the following information to help us understand your profile.</p>
+
+                {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <div class="card p-4 p-md-5">
+                    {# Only one form tag needed, and its action should point to your Flask route #}
+                    <form action="{{ url_for('make_prediction') }}" method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label for="name" class="form-label">Name</label>
+                               <input type="text" class="form-control" id="name" name="name" required pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed">
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="Age" class="form-label">Age</label> {# Use 'Age' as name to match app.py #}
+                                <input type="number" class="form-control" id="Age" name="Age" min="1" max="120" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="Gender" class="form-label">Gender</label> {# Use 'Gender' as name to match app.py #}
+                                <select class="form-select" id="Gender" name="Gender" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="Weight_Kg" class="form-label">Weight (Kg)</label> {# Use 'Weight_Kg' as name to match app.py #}
+                                <input type="number" class="form-control" id="Weight_Kg" name="Weight_Kg" step="0.1" min="1" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="Height_Cm" class="form-label">Height (Cm)</label> {# Use 'Height_Cm' as name to match app.py #}
+                                <input type="number" class="form-control" id="Height_Cm" name="Height_Cm" step="0.1" min="1" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="Existing_Conditions" class="form-label">Existing Conditions</label> {# Use 'Existing_Conditions' as name to match app.py #}
+                                <select class="form-select" id="Existing_Conditions" name="Existing_Conditions" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="None">None</option> {# Make sure "None" is an option if your model expects it #}
+                                    <option value="Heart Disease">Heart Disease</option>
+                                    <option value="Obesity">Obesity</option>
+                                    <option value="Hypertension">Hypertension</option>
+                                    <option value="Diabetes">Diabetes</option>
+                                    <option value="Thyroid Issues">Thyroid Issues</option> {# Ku dar haddii ay ku jirto dummy data #}
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="Food_Preferences" class="form-label">Food Preferences</label> {# Use 'Food_Preferences' as name to match app.py #}
+                                <select class="form-select" id="Food_Preferences" name="Food_Preferences" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="Vegetarian">Vegetarian</option>
+                                    <option value="Pescatarian">Pescatarian</option>
+                                    <option value="Vegan">Vegan</option>
+                                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                    <option value="Keto">Keto</option> {# Ku dar haddii ay ku jirto dummy data #}
+                                    <option value="Paleo">Paleo</option> {# Ku dar haddii ay ku jirto dummy data #}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="Exercise_Level" class="form-label">Exercise Level</label> {# Use 'Exercise_Level' as name to match app.py #}
+                                <select class="form-select" id="Exercise_Level" name="Exercise_Level" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="Sedentary">Sedentary (little to no exercise)</option> {# Update options to match app.py dummy data #}
+                                    <option value="Lightly Active">Lightly Active (light exercise/sports 1-3 days/week)</option>
+                                    <option value="Moderately Active">Moderately Active (moderate exercise/sports 3-5 days/week)</option>
+                                    <option value="Very Active">Very Active (hard exercise/sports 6-7 days/week)</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="Dietary_Habits" class="form-label">Dietary Habits</label> {# Use 'Dietary_Habits' as name to match app.py #}
+                                <select class="form-select" id="Dietary_Habits" name="Dietary_Habits" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="Regular Meals">Regular Meals</option> {# Update options to match app.py dummy data #}
+                                    <option value="Snacking">Frequent Snacking</option>
+                                    <option value="Irregular Meals">Irregular Meals</option>
+                                    <option value="Emotional Eating">Emotional Eating</option>
+                                </select>
+                            </div>
+                        </div> {# End row g-3 #}
+
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit for Analysis</button>
+                        </div>
+                    </form>
+                </div> {# End card #}
+            </div> {# End container #}
+        </section>
+    </main>
+{% endblock %}

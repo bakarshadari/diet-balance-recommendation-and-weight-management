@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Coach Dashboard - DietExpert Pro{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* General Layout & Background */
+        body {
+            background-color: #f0f2f5; /* Lighter background for a modern feel */
+            padding-top: 56px; /* Adjust based on fixed navbar height */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar (Assuming it's inherited from base.html, but including styles for completeness) */
+        .navbar {
+            background-color: #2c3e50 !important; /* Darker, more professional blue-grey */
+        }
+        .navbar-brand, .nav-link {
+            color: #ecf0f1 !important; /* Lighter text for contrast */
+        }
+        .navbar-brand .fas {
+            color: #3498db; /* Blue icon */
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, #3498db, #2c3e50); /* Blue to dark blue-grey gradient */
+            color: white;
+            padding: 40px 0; /* More padding */
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Stronger shadow */
+        }
+        .coach-avatar {
+            width: 180px; /* Slightly larger avatar */
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 25px auto;
+            display: block;
+            border: 7px solid #ecf0f1; /* Lighter border for avatar */
+            box-shadow: 0 0 20px rgba(0,0,0,0.3); /* Enhanced shadow */
+        }
+        .header-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .header-section .lead {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content Area */
+        .container.mt-4 {
+            padding-bottom: 50px;
+        }
+        h2 {
+            color: #2c3e50; /* Dark blue-grey for main titles */
+            font-weight: 600;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        /* User Card Styling */
+        .card {
+            margin-bottom: 25px; /* More spacing between cards */
+            box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.15); /* Modern shadow */
+            border-radius: 0.75rem; /* Rounded corners */
+            border: none;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 1rem 2rem rgba(0,0,0,0.2); /* Enhanced shadow on hover */
+        }
+
+        .card-header {
+            background-color: #3498db; /* Primary blue for card headers */
+            color: white;
+            border-bottom: none; /* Remove default border */
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1rem 1.5rem; /* More padding */
+            display: flex;
+            align-items: center;
+        }
+        .card-header .fas {
+            margin-right: 0.75rem;
+        }
+
+        .card-body {
+            padding: 1.5rem; /* Consistent padding */
+        }
+
+        .card-title {
+            color: #2c3e50; /* Dark blue-grey for user name */
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        .card-text strong {
+            color: #34495e; /* Slightly darker text for strong elements */
+        }
+        .badge.bg-success {
+            background-color: #27ae60 !important; /* Flatter green */
+            font-size: 0.9em;
+            padding: 0.5em 0.75em;
+        }
+        .card-text small.text-muted {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85em;
+        }
+
+        /* Recommendation Form */
+        .recommendation-form textarea {
+            min-height: 120px; /* Slightly larger textarea */
+            resize: vertical;
+            border-radius: 0.5rem;
+            border: 1px solid #ced4da;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+        }
+        .recommendation-form .btn-primary {
+            background-color: #3498db;
+            border-color: #3498db;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .recommendation-form .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        /* Previous Recommendations List */
+        .list-group-flush .list-group-item {
+            border-left: none;
+            border-right: none;
+            padding: 0.75rem 0; /* Adjust padding */
+            font-size: 0.95em;
+            word-wrap: break-word;
+            color: #555;
+            background-color: transparent; /* Ensure transparent background */
+        }
+        .list-group-flush .list-group-item:first-child {
+            border-top: none; /* Remove top border for first item */
+        }
+        .list-group-flush .list-group-item small.text-muted {
+            font-size: 0.8em;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Footer (Assuming it's inherited from base.html, but including styles for completeness) */
+        .footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 25px 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+        }
+        .footer a {
+            color: #ecf0f1;
+            opacity: 0.8;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Flash message styling (Assuming it's inherited from base.html, but including styles for completeness) */
+        .alert-container {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1050;
+            width: 100%;
+            max-width: 600px;
+            animation: slideInFromTop 0.5s ease-out forwards; /* Animation for alerts */
+        }
+        @keyframes slideInFromTop {
+            from {
+                transform: translateX(-50%) translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+                <i class="fas fa-utensils me-2"></i>DietExpert Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ url_for('coach_dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Settings</a> {# Placeholder #}
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-danger ms-2" href="{{ url_for('coach_logout') }}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {# Flash messages container #}
+    <div class="alert-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show text-center" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="header-section">
+        <div class="container">
+            {# You can make this dynamic if coach has an avatar_url field in DB #}
+            <img src="{{ url_for('static', filename='images/coach-5.jpg') }}" alt="Coach Avatar" class="coach-avatar">
+            <h1>Welcome, Coach {{ coach_info.name }}!</h1>
+            <p class="lead">{{ coach_info.specialty | default('Diet & Wellness Expert') }}</p>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <h2>Your Assigned Users ({{ assigned_users|length }} Users)</h2>
+        <div id="user-list" class="row">
+            {% if assigned_users %}
+                {% for user_data in assigned_users %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-user-circle"></i> User: {{ user_data.user_info.username }} (#{{ user_data.user_info.id }})
+                        </div>
+                        <div class="card-body">
+                            {% if user_data.latest_prediction %}
+                                <h5 class="card-title">{{ user_data.latest_prediction.name }}</h5>
+                                <p class="card-text">
+                                    <strong>Age:</strong> {{ user_data.latest_prediction.age }} <br>
+                                    <strong>Gender:</strong> {{ user_data.latest_prediction.gender }} <br>
+                                    <strong>Weight:</strong> {{ user_data.latest_prediction.weight_kg }} kg <br>
+                                    <strong>Height:</strong> {{ user_data.latest_prediction.height_cm }} cm <br>
+                                    <strong>BMI:</strong> {{ user_data.latest_prediction.bmi }} ({{ user_data.latest_prediction.bmi_category }}) <br>
+                                    <strong>Existing Conditions:</strong> {{ user_data.latest_prediction.existing_conditions | default('None') }} <br>
+                                    <strong>Food Preferences:</strong> {{ user_data.latest_prediction.food_preferences | default('N/A') }} <br>
+                                    <strong>Exercise Level:</strong> {{ user_data.latest_prediction.exercise_level | default('N/A') }} <br>
+                                    <strong>Dietary Habits:</strong> {{ user_data.latest_prediction.dietary_habits | default('N/A') }} <br>
+                                    <strong>Weight Goal:</strong> {{ user_data.latest_prediction.weight_goal }} <br>
+                                    <strong>Predicted Diet (Latest):</strong> <br>
+                                    <span class="badge bg-success">{{ user_data.latest_prediction.predicted_diet }}</span>
+                                    <br><small class="text-muted">Prediction Date: {{ user_data.latest_prediction.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+                                </p>
+                            {% else %}
+                                <h5 class="card-title text-muted">User: {{ user_data.user_info.username }}</h5>
+                                <p class="card-text alert alert-info py-2 small">No prediction data available for this user yet.</p>
+                            {% endif %}
+                            
+                            <hr>
+                            <h6>Provide New Recommendation:</h6>
+                            <form class="recommendation-form" data-user-id="{{ user_data.user_info.id }}">
+                                <div class="mb-3">
+                                    <textarea class="form-control" rows="4" placeholder="Enter your personalized recommendation here..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-paper-plane me-1"></i> Submit Recommendation</button>
+                            </form>
+                            <hr>
+                            <h6>Previous Recommendations:</h6>
+                            <ul class="list-group list-group-flush">
+                                {% if user_data.recommendations_given %}
+                                    {% for rec in user_data.recommendations_given %}
+                                    <li class="list-group-item">
+                                        "{{ rec.recommendation_text }}" - <small class="text-muted">{{ rec.recommendation_date.strftime('%Y-%m-%d') }}</small>
+                                    </li>
+                                    {% endfor %}
+                                {% else %}
+                                    <li class="list-group-item text-muted">No recommendations given yet for this user.</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-info py-4 text-center" role="alert">
+                    <i class="fas fa-info-circle fa-2x mb-2"></i>
+                    <p class="lead mb-0">No users currently assigned to you or no predictions found for assigned users.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 DietExpert Pro. All Rights Reserved.</p>
+            <p>
+                <a href="#" class="text-white me-2">Privacy Policy</a> |
+                <a href="#" class="text-white ms-2">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const recommendationForms = document.querySelectorAll('.recommendation-form');
+
+            recommendationForms.forEach(form => {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault(); // Prevent default form submission
+
+                    const userId = this.dataset.userId;
+                    const recommendationText = this.querySelector('textarea').value;
+                    const submitButton = this.querySelector('button[type="submit"]');
+
+                    if (recommendationText.trim() === '') {
+                        alert('Please enter a recommendation.');
+                        return;
+                    }
+
+                    submitButton.disabled = true; // Disable button to prevent multiple submissions
+                    submitButton.textContent = 'Submitting...';
+                    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Submitting...'; // Loading spinner
+
+                    fetch('/api/submit_recommendation', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            user_id: userId,
+                            recommendation: recommendationText
+                        }),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Recommendation submitted successfully!'); 
+                            this.querySelector('textarea').value = ''; // Clear the textarea
+
+                            // Dynamically add the new recommendation to the "Previous Recommendations" list
+                            let recommendationsList = this.parentElement.querySelector('ul.list-group-flush');
+                            if (!recommendationsList) { // If no ul exists (e.g., first recommendation)
+                                const hrElement = this.nextElementSibling;
+                                if (hrElement && hrElement.tagName === 'HR') {
+                                    const h6Element = hrElement.nextElementSibling;
+                                    if (h6Element && h6Element.tagName === 'H6') {
+                                        recommendationsList = document.createElement('ul');
+                                        recommendationsList.className = 'list-group list-group-flush';
+                                        h6Element.after(recommendationsList);
+                                        const noRecItem = recommendationsList.querySelector('.text-muted');
+                                        if(noRecItem) recommendationsList.removeChild(noRecItem);
+                                    }
+                                }
+                            }
+
+                            if (recommendationsList) {
+                                const newListItem = document.createElement('li');
+                                newListItem.className = 'list-group-item';
+                                const today = new Date();
+                                const formattedDate = today.getFullYear() + '-' + 
+                                    (today.getMonth() + 1).toString().padStart(2, '0') + '-' + 
+                                    today.getDate().toString().padStart(2, '0');
+                                newListItem.innerHTML = `"${recommendationText}" - <small class="text-muted">${formattedDate}</small>`;
+                                recommendationsList.prepend(newListItem);
+                            }
+
+                        } else {
+                            alert('Failed to submit recommendation: ' + data.message);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Error:', error);
+                        alert('An error occurred while submitting the recommendation.');
+                    })
+                    .finally(() => {
+                        submitButton.disabled = false; // Re-enable button
+                        submitButton.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Submit Recommendation'; // Restore original text
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

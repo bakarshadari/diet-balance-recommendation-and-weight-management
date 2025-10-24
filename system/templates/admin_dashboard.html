@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<main class="container-fluid mt-5 pt-5">
+    <h2 class="mb-4 text-center text-primary">Administrator Dashboard</h2>
+
+    {# Flash Messages - Waa muhiim in lagu daro si admin-ku u arko messages-ka #}
+    <div class="alert-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show text-center" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    {# Overview Statistics Cards #}
+    <div class="row mb-5 text-center g-4">
+        <div class="col-md-4">
+            <div class="card bg-gradient-primary text-dork shadow-lg p-3 rounded-3">
+                <div class="card-body">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <h3 class="card-title">Total Users</h3>
+                    <h1 class="display-4 fw-bold">{{ total_users }}</h1>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-gradient-success text-dork shadow-lg p-3 rounded-3">
+                <div class="card-body">
+                    <i class="fas fa-user-tie fa-3x mb-3"></i>
+                    <h3 class="card-title">Total Coaches</h3>
+                    <h1 class="display-4 fw-bold">{{ total_coaches }}</h1>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-gradient-info text-dork shadow-lg p-3 rounded-3">
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-3x mb-3"></i>
+                    <h3 class="card-title">Total Predictions</h3>
+                    <h1 class="display-4 fw-bold">{{ total_predictions }}</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Admin Actions Section #}
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-3 text-secondary">Admin Actions</h3>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('admin_create_user') }}" class="btn btn-success btn-lg shadow-sm"><i class="fas fa-user-plus me-2"></i> Create New User</a>
+                <a href="{{ url_for('admin_create_coach') }}" class="btn btn-primary btn-lg shadow-sm"><i class="fas fa-user-tie me-2"></i> Create New Coach</a>
+                {# Waxaad ku dari kartaa badhamada kale ee maareynta halkan #}
+            </div>
+        </div>
+    </div>
+
+    {# Coaches List #}
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="mb-3 text-secondary">Manage Coaches</h3>
+        <div class="table-responsive bg-white shadow-sm rounded-3">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Specialty</th>
+                        <th>Contact Info</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if all_coaches %}
+                        {% for coach in all_coaches %}
+                        <tr>
+                            <td>{{ coach.id }}</td>
+                            <td>{{ coach.username }}</td>
+                            <td>{{ coach.name }}</td>
+                            <td>{{ coach.specialty | default('N/A') }}</td>
+                            <td>{{ coach.contact_info | default('N/A') }}</td>
+                            <td>
+                                <a href="{{ url_for('admin_edit_coach', coach_id=coach.id) }}" class="btn btn-sm btn-outline-info me-1">Edit</a>
+                                <form action="{{ url_for('admin_delete_coach', coach_id=coach.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this coach? All assigned users will lose their coach and recommendations will be affected.');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-3">No coaches found. <a href="{{ url_for('admin_create_coach') }}">Create one!</a></td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{# Users List #}
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="mb-3 text-secondary">Manage Users</h3>
+        <div class="table-responsive bg-white shadow-sm rounded-3">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Assigned Coach</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if all_users %}
+                        {% for user in all_users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>
+                                {% if user.assigned_coach %}
+                                    {{ user.assigned_coach.name }} (ID: {{ user.assigned_coach.id }})
+                                {% else %}
+                                    <span class="text-muted">None</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin_assign_coach', user_id=user.id) }}" class="btn btn-sm btn-primary me-1">Assign/Change Coach</a>
+                                <a href="{{ url_for('admin_edit_user', user_id=user.id) }}" class="btn btn-sm btn-outline-info me-1">Edit</a>
+                                <form action="{{ url_for('admin_delete_user', user_id=user.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this user? All their predictions and recommendations will be deleted.');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">No users found. <a href="{{ url_for('admin_create_user') }}">Create one!</a></td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+    {# You could add a section for managing predictions here if needed #}
+    {# <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-3 text-secondary">Manage Predictions</h3>
+            <div class="table-responsive bg-white shadow-sm rounded-3">
+                 Table for predictions or a way to filter/view them
+            </div>
+        </div>
+    </div> #}
+
+</main>
+{% endblock %}
